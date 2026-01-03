@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sylvester David Oraegbu</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-start: #0a1419;
+        --bg-end: #0f1e28;
+        --text: #ffffff;
+        --muted: #d1d5db;
+        --primary: #00ffff;
+        --secondary: #7df9ff;
+        --accent: #72f2eb;
+        --text-grad-start: #00e5ff;
+        --text-grad-end: #72f2eb;
+        --card-bg: rgba(0, 255, 255, 0.06);
+        --card-border: rgba(0, 255, 255, 0.2);
+        --shadow-1: 0 12px 30px rgba(0, 0, 0, 0.35);
+        --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(
+          180deg,
+          var(--bg-start) 0%,
+          var(--bg-end) 100%
+        );
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--secondary), var(--primary));
+        z-index: 1000;
+        box-shadow: var(--shadow-2);
+      }
+
+      .slide {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 40px;
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          90deg,
+          var(--text-grad-start) 0%,
+          var(--text-grad-end) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero-content h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+        line-height: 1.1;
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .hero-content p {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          background 0.3s ease;
+        box-shadow: var(--shadow-2);
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        color: #0b1220;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-1);
+      }
+
+      .hero-image {
+        display: flex;
+        justify-content: center;
+      }
+
+      .profile-card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.12) 0%,
+          rgba(255, 255, 255, 0.08) 100%
+        );
+        backdrop-filter: blur(16px);
+        border-radius: 20px;
+        padding: 40px;
+        border: 1px solid var(--card-border);
+        width: 400px;
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-1);
+        background-color: transparent;
+      }
+
+      .profile-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9ca3af;
+        font-size: 1.5rem;
+      }
+
+      .profile-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+        border: 3px solid rgba(255, 255, 255, 0.15);
+        box-shadow: var(--shadow-1);
+        filter: saturate(1.1) contrast(1.05);
+      }
+
+      .experience-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        display: block;
+        box-shadow: var(--shadow-1);
+      }
+
+      /* Two Column Section */
+      .two-col-section {
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 30px;
+        padding: 80px 60px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow-1);
+      }
+
+      .two-col-section h2 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 60px;
+        text-align: center;
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .two-col-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+      }
+
+      .col-item h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .col-item p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      /* Education Section */
+      .education-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .education-item {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 30px;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-2);
+      }
+
+      .education-number {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.12);
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        text-align: center;
+        line-height: 50px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .education-item h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--text);
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .education-item p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* Portfolio Section */
+      .portfolio-grid {
+        display: none;
+      }
+
+      .portfolio-item {
+        display: none;
+      }
+
+      .portfolio-item:hover {
+        display: none;
+      }
+
+      .portfolio-number {
+        display: none;
+      }
+
+      .portfolio-item h3 {
+        display: none;
+      }
+
+      .portfolio-item p {
+        display: none;
+      }
+
+      .portfolio-link {
+        display: none;
+      }
+
+      .portfolio-link:hover {
+        display: none;
+      }
+
+      .portfolio-showcase {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+        margin-top: 40px;
+      }
+
+      .portfolio-card {
+        position: relative;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: var(--shadow-2);
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .portfolio-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--secondary), var(--primary));
+        opacity: 0.8;
+      }
+
+      .portfolio-card:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: var(--shadow-1);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .card-head h3 {
+        font-size: 1.4rem;
+        color: var(--text);
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--text);
+        box-shadow: var(--shadow-2);
+      }
+
+      .portfolio-card p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .span-2 {
+        grid-column: span 2;
+      }
+
+      /* Experience Section with Image */
+      .experience-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .experience-image {
+        width: 100%;
+        height: 600px;
+        background: linear-gradient(
+          135deg,
+          var(--secondary) 0%,
+          var(--primary) 100%
+        );
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 1.5rem;
+        box-shadow: var(--shadow-1);
+      }
+
+      .experience-list {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .experience-item-detailed {
+        position: relative;
+        padding-left: 60px;
+      }
+
+      .experience-item-detailed::before {
+        content: "";
+        position: absolute;
+        left: 22px;
+        top: 50px;
+        bottom: -40px;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .experience-item-detailed:last-child::before {
+        display: none;
+      }
+
+      .experience-item-number {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      .experience-item-detailed h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: var(--text);
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .experience-item-detailed p {
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 1.05rem;
+      }
+
+      /* Skills Cards Section */
+      .skills-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .skill-card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 40px 30px;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-2);
+        text-align: center;
+      }
+
+      .skill-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--text);
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .skill-card p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 12px;
+      }
+
+      .meter {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .meter-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--secondary), var(--accent));
+        transition: width 1.2s ease;
+      }
+
+      /* Tools Section */
+      .tools-box {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 40px;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-2);
+        margin-top: 40px;
+      }
+
+      .tools-box h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: var(--text);
+        font-family: "Poppins", "Inter", sans-serif;
+      }
+
+      .tools-box p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      /* Contact Section */
+      .contact-table {
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 40px;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-1);
+      }
+
+      .contact-row {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        padding: 25px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        align-items: center;
+      }
+
+      .contact-row:last-child {
+        border-bottom: none;
+      }
+
+      .contact-label {
+        font-size: 1.2rem;
+        color: var(--muted);
+      }
+
+      .contact-value {
+        font-size: 1.2rem;
+        color: var(--text);
+      }
+
+      .contact-value a {
+        color: var(--text);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 20px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        transition: background 0.3s, transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: var(--shadow-2);
+      }
+
+      .contact-value a:hover {
+        background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-1);
+      }
+
+      /* Responsive */
+      @media (max-width: 968px) {
+        .hero-section,
+        .two-col-grid,
+        .education-grid,
+        .portfolio-showcase,
+        .experience-section,
+        .skills-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .two-col-section h2 {
+          font-size: 2.5rem;
+        }
+
+        .slide {
+          padding: 40px 20px;
+        }
+
+        .profile-card {
+          width: 100%;
+          height: 400px;
+        }
+
+        .experience-image {
+          height: 400px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .slide {
+          min-height: auto;
+          padding: 28px 16px;
+        }
+        .container {
+          width: 100%;
+          margin: 0 auto;
+        }
+        .hero-content h1 {
+          font-size: 2rem;
+          line-height: 1.15;
+        }
+        .hero-content p,
+        .col-item p,
+        .education-item p,
+        .portfolio-card p,
+        .experience-item-detailed p,
+        .tools-box p {
+          font-size: 0.98rem;
+          line-height: 1.7;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          hyphens: auto;
+        }
+        .profile-card {
+          height: 300px;
+          padding: 20px;
+        }
+        .experience-image {
+          height: 260px;
+        }
+        .portfolio-showcase {
+          gap: 16px;
+        }
+        .portfolio-card {
+          padding: 20px;
+        }
+        .card-head h3 {
+          font-size: 1.05rem;
+        }
+        .tag {
+          width: 36px;
+          height: 36px;
+        }
+        .span-2 {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="scroll-progress"></div>
+    <!-- Hero Section -->
+    <section class="slide">
+      <div class="container">
+        <div class="hero-section">
+          <div class="hero-content">
+            <h1 class="gradient-text">Sylvester David Oraegbu (PMP)</h1>
+            <p>
+              Results-driven project management professional with a proven track
+              record of delivering complex IT and infrastructure projects on
+              time, within budget, and to the highest quality standards. Excels
+              in client-facing roles, leveraging agile methodologies to automate
+              processes, enhance efficiency, and secure repeat business.
+              Expertise in meticulous budget management, resource allocation,
+              and ensuring strict regulatory compliance. A collaborative leader
+              dedicated to achieving 100% operational accuracy and driving
+              significant improvements in team productivity and client
+              satisfaction.
+            </p>
+            <a href="#contact" class="btn btn-primary">Contact Me</a>
+          </div>
+          <div class="hero-image">
+            <div class="profile-card">
+              <img
+                src="Professional Photo.webp"
+                alt="Professional Photo"
+                class="profile-image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project and Product Management -->
+    <section class="slide">
+      <div class="container">
+        <div class="two-col-section">
+          <h2 class="gradient-text">
+            PMP Certified Project Manager and Product Manager
+          </h2>
+          <div class="two-col-grid">
+            <div class="col-item">
+              <h3>Project Management</h3>
+              <p>
+                Results-driven Project Manager specializing in the delivery of
+                complex IT and infrastructure projects on time, within budget,
+                and to specification. A client-focused leader who utilizes agile
+                methodologies to enhance efficiency, automate processes, and
+                secure repeat business. Expert in meticulous budget control,
+                resource allocation, risk management, and regulatory compliance.
+                Dedicated to operational excellence, team productivity, and
+                elevating client satisfaction.
+              </p>
+            </div>
+            <div class="col-item">
+              <h3>Product Management</h3>
+              <p>
+                Strategic Product Manager dedicated to delivering innovative,
+                scalable, and user-centric solutions that align business
+                objectives with market demands. A customer-focused leader who
+                applies agile methodologies and data-driven insights to guide
+                product vision, prioritize roadmaps, and optimize the
+                development lifecycle. Skilled in collaborating with
+                cross-functional teams, managing budgets, and balancing
+                technical feasibility with user needs and competitive
+                positioning. Committed to building high-quality products that
+                drive engagement, ensure customer satisfaction, and deliver
+                measurable business value.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="slide">
+      <div class="container">
+        <h2
+          class="gradient-text"
+          style="font-size: 3.5rem; margin-bottom: 40px"
+        >
+          Education
+        </h2>
+        <div class="education-grid">
+          <div class="education-item">
+            <span class="education-number">1</span>
+            <h3>Master of Business Administration (AI)</h3>
+            <p>
+              Sylvester is currently pursuing an MBA with specialization in
+              Artificial Intelligence at Nexford University.
+            </p>
+          </div>
+          <div class="education-item">
+            <span class="education-number">2</span>
+            <h3>Diploma in Product Management</h3>
+            <p>Sylvester has a Diploma in Product Management from AltSchool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="slide">
+      <div class="container">
+        <h2
+          class="gradient-text"
+          style="font-size: 3.5rem; margin-bottom: 40px"
+        >
+          Portfolio
+        </h2>
+        <div class="portfolio-showcase">
+          <article class="portfolio-card span-2">
+            <div class="card-head">
+              <h3>Iter Innovandi (Quebec, Canada)</h3>
+              <span class="tag">1</span>
+            </div>
+            <p>
+              Led AI product development from ideation to delivery, managing
+              cross-functional teams, meeting deadlines and budgets, and
+              translating client needs into actionable requirements to support
+              sales efforts.
+            </p>
+          </article>
+          <article class="portfolio-card">
+            <div class="card-head">
+              <h3>New Frontier Developments Limited (Abuja - Nigeria)</h3>
+              <span class="tag">2</span>
+            </div>
+            <p>
+              Managed high-stakes projects in real estate, oil and gas, and
+              commodity trading, streamlining processes with SOPs to boost
+              efficiency by 30%, and developing comprehensive SOWs to ensure
+              projects met scope, timelines, and quality standards.
+            </p>
+          </article>
+          <article class="portfolio-card">
+            <div class="card-head">
+              <h3>Greenformation Technique (Abuja - Nigeria)</h3>
+              <span class="tag">3</span>
+            </div>
+            <p>
+              Managed diverse construction and engineering projects, delivering
+              on time and within budget, while enhancing team coordination, cost
+              management, and stakeholder engagement for smooth project
+              delivery.
+            </p>
+          </article>
+          <article class="portfolio-card">
+            <div class="card-head">
+              <h3>Hagull</h3>
+              <span class="tag">4</span>
+            </div>
+            <p>
+              As a Product and Project Manager at Hagull, successfully led the
+              development of a currency exchange platform, overseeing the entire
+              product lifecycle and ensuring the platform met rigorous security,
+              usability, and performance standards.
+            </p>
+          </article>
+          <article class="portfolio-card">
+            <div class="card-head">
+              <h3>NesVixion</h3>
+              <span class="tag">5</span>
+            </div>
+            <p>
+              At NesVixion, managed the entire development of the company's
+              website from ideation to product launch. Oversaw every stage,
+              including testing, to ensure a seamless user experience,
+              effectively aligning the website's functionality with business
+              objectives and streamlining operations for enhanced customer
+              engagement.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Experience -->
+    <section class="slide">
+      <div class="container">
+        <div class="experience-section">
+          <div class="experience-image">
+            <img src="Facility manager.webp" alt="Facility Manager" />
+          </div>
+          <div class="experience-content">
+            <h2
+              class="gradient-text"
+              style="font-size: 3rem; margin-bottom: 40px"
+            >
+              Project Experience
+            </h2>
+            <div class="experience-list">
+              <div class="experience-item-detailed">
+                <span class="experience-item-number">1</span>
+                <h3>Facility Management Projects</h3>
+                <p>
+                  Sylvester has experience managing complex facility management
+                  projects, including critical systems upgrades, facility
+                  modernization initiatives, and campus-wide infrastructure
+                  development programs.
+                </p>
+              </div>
+              <div class="experience-item-detailed">
+                <span class="experience-item-number">2</span>
+                <h3>IT Projects</h3>
+                <p>
+                  Sylvester has successfully led software development projects,
+                  system integrations, and digital transformation initiatives
+                  for various organizations.
+                </p>
+              </div>
+              <div class="experience-item-detailed">
+                <span class="experience-item-number">3</span>
+                <h3>Cross-Industry Expertise</h3>
+                <p>
+                  Sylvester's experience across IT, facility management, and the
+                  travel industry provides him with a unique, multi-sector
+                  perspective and the demonstrated ability to adapt and excel
+                  within diverse project environments and stakeholder
+                  expectations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="slide">
+      <div class="container">
+        <h2
+          class="gradient-text"
+          style="font-size: 3.5rem; margin-bottom: 40px"
+        >
+          Necessary Skills and Expertise
+        </h2>
+        <div class="skills-cards">
+          <div class="skill-card">
+            <h3>Project Planning & Execution</h3>
+            <p>
+              Proficient in project planning methodologies, risk management, and
+              stakeholder engagement.
+            </p>
+            <div class="meter" data-percent="90">
+              <div class="meter-bar"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Communication & Collaboration</h3>
+            <p>
+              Excellent communication and interpersonal skills, fostering
+              effective teamwork and collaboration.
+            </p>
+            <div class="meter" data-percent="85">
+              <div class="meter-bar"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Problem-Solving & Decision-Making</h3>
+            <p>
+              Analytical and strategic thinker, capable of identifying and
+              resolving complex project challenges.
+            </p>
+            <div class="meter" data-percent="80">
+              <div class="meter-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Proficiency -->
+    <section class="slide">
+      <div class="container">
+        <h2
+          class="gradient-text"
+          style="font-size: 3.5rem; margin-bottom: 40px"
+        >
+          Tools Proficiency
+        </h2>
+        <div class="tools-box">
+          <h3>Tools</h3>
+          <p>
+            Asana, Jira, Confluence, Linear, Miro, Microsoft 365, Trello,
+            Whimsical, Figma, ChatGPT, Gemini, MS Planner, Fathom.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="slide" id="contact">
+      <div class="container">
+        <h2
+          class="gradient-text"
+          style="font-size: 3.5rem; margin-bottom: 40px"
+        >
+          Contact and Hire Me
+        </h2>
+        <div class="contact-table">
+          <div class="contact-row">
+            <div class="contact-label">Email:</div>
+            <div class="contact-value">oraegbusylvester@gmail.com</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">LinkedIn:</div>
+            <div class="contact-value">
+              <a
+                href="https://www.linkedin.com/in/sylvester-oraegbu-pmp-9958b9b9/"
+                target="_blank"
+              >
+                🔗 linkedin.com/in/sylvester-oraegbu-pmp
+              </a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Phone:</div>
+            <div class="contact-value">+234 803 248 7378</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      let isScrolling = false;
+
+      document.addEventListener(
+        "wheel",
+        (e) => {
+          if (isScrolling || Math.abs(e.deltaY) < 50) return;
+
+          isScrolling = true;
+          const slides = document.querySelectorAll(".slide");
+          const currentSlide = Math.round(window.scrollY / window.innerHeight);
+          const nextSlide =
+            e.deltaY > 0
+              ? Math.min(currentSlide + 1, slides.length - 1)
+              : Math.max(currentSlide - 1, 0);
+
+          if (slides[nextSlide]) {
+            slides[nextSlide].scrollIntoView({ behavior: "smooth" });
+          }
+
+          setTimeout(() => {
+            isScrolling = false;
+          }, 1000);
+        },
+        { passive: true }
+      );
+
+      const progressEl = document.getElementById("scroll-progress");
+      const onScroll = () => {
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const p = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressEl.style.width = p + "%";
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = 1;
+              entry.target.style.transform = "translateY(0)";
+              const meters = entry.target.querySelectorAll(".meter");
+              meters.forEach((m) => {
+                const percent = parseInt(
+                  m.getAttribute("data-percent") || "0",
+                  10
+                );
+                const bar = m.querySelector(".meter-bar");
+                if (bar) bar.style.width = percent + "%";
+              });
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      document.querySelectorAll(".slide").forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
